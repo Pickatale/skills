@@ -44,7 +44,8 @@ const pickatale = createPickataleApp({
   toolKeyFile: env.KEY_FILE ?? './data/key.json',
   basePath: '/pickatale',
   appPath: '/', // the page of yours a launch lands on
-  listing: { name: 'Reading notes', developer: 'Your company', scopes: [] },
+  // The card's "By …": the name its owner gives, or nobody's. Never one you made up.
+  listing: { name: 'Reading notes', developer: env.APP_DEVELOPER, scopes: [] },
 });
 
 // Your app, as it was: accounts, a session cookie, data per account (a database in real life).
@@ -101,14 +102,19 @@ const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 
 createServer(async (req, res) => {
   // Pickatale 5: before your own routes, body parsers and sign-in wall.
-  if (await pickatale.handle(req, res)) return;
+  if (await pickatale.handle(req, res)) {
+    return;
+  }
 
   if (req.url === '/sign-in' && req.method === 'POST') {
     const account = { id: randomUUID(), name: 'Alex' };
     const sid = randomUUID();
     accounts.set(account.id, account);
     sessions.set(sid, account.id);
-    res.writeHead(303, { Location: '/', 'Set-Cookie': `sid=${sid}; Path=/; HttpOnly; SameSite=Lax` });
+    res.writeHead(303, {
+      Location: '/',
+      'Set-Cookie': `sid=${sid}; Path=/; HttpOnly; SameSite=Lax`,
+    });
     res.end();
     return;
   }
@@ -170,7 +176,8 @@ const pickatale = createPickataleApp({
   sessionSecret: env.SESSION_SECRET,
   frontendOrigin: env.PICKATALE_WEB_ORIGIN,
   toolKeyFile: KEY_FILE,
-  listing: { name: 'Your app', developer: 'Your company', scopes: [] },
+  // The card's "By …": the name its owner gives, or nobody's. Never one you made up.
+  listing: { name: 'Your app', developer: env.APP_DEVELOPER, scopes: [] },
 });
 
 // The path of a request, decoded; null when it is not one (a request line is the sender's to write).
@@ -183,11 +190,12 @@ const pathOf = (address) => {
 };
 
 // A file of DIST, or null. What counts is where the file really is, links followed: never outside DIST, where your
-// private key and your settings are.
+// private key and your settings are, and never a hidden file (a .env left among the files).
 const fileOf = async (path) => {
   try {
     const file = await realpath(join(DIST, path));
-    return file.startsWith(DIST + sep) ? await readFile(file) : null;
+    const inside = file.startsWith(DIST + sep) && !file.slice(DIST.length).includes(`${sep}.`);
+    return inside ? await readFile(file) : null;
   } catch {
     return null;
   }
@@ -196,7 +204,9 @@ const fileOf = async (path) => {
 const INDEX = await readFile(join(DIST, 'index.html'));
 
 createServer(async (req, res) => {
-  if (await pickatale.handle(req, res)) return;
+  if (await pickatale.handle(req, res)) {
+    return;
+  }
 
   // Who opened it, for your page: await (await pickatale.session.fetch('/api/me')).json()
   if (req.url === '/api/me') {
@@ -226,4 +236,4 @@ createServer(async (req, res) => {
 }).listen(Number(env.PORT ?? 8080));
 ```
 
-Install and start either as the [Quickstart](quickstart.md) does, with the same variables. Then register it ([Submitting your app](submission.md)): its configuration JSON is at `/.well-known/lti-configuration.json`, under your `basePath` if you set one.
+Install and start either as the [Quickstart](quickstart.md) does, with the same `.env` (add the names yours needs, such as `DIST`, and keep your own start command, with `--env-file=.env` in it). Then register it ([Submitting your app](submission.md)): its configuration JSON is at `/.well-known/lti-configuration.json`, under your `basePath` if you set one.

@@ -30,6 +30,11 @@ If the person has not said what to build, ask, in one message: what the app does
 both), what Pickatale should keep or show (results, books, assignments), and whether the app exists already. Ask
 nothing else you can decide from the table.
 
+Two things only they know, and you need them before they submit it, not before you write it. Ask for both at once: **the
+public address** the app will have, if they have one, and **the name teachers should read as its maker** ("By …" on its
+card: their own, their school's or their company's). **Never make that name up**, nor take it from a domain, a folder or
+an account: until they give one leave it empty, the card then names nobody, and say so.
+
 | What they want | What to build |
 | --- | --- |
 | To open an app they already have inside Pickatale | Adapt it, do not rewrite it: [references/existing-app.md](references/existing-app.md) |
@@ -46,8 +51,13 @@ launch, and may call only the methods [references/bridge.md](references/bridge.m
 
 ## Steps
 
-1. **Write the app** from the closest sample. Read the addresses, the Client ID, the Deployment ID and the session
-   secret from the environment.
+1. **Write the app** from the closest sample. Read the addresses, the Client ID, the Deployment ID, the session secret
+   and the maker's name from the environment.
+   **Leave a start that works as it is** (not for an HTML app): a `.env` file with every name the app reads, what you
+   know filled in, a `SESSION_SECRET` you generate once and never change, and the two IDs empty; `.env` and `data/`
+   in `.gitignore`; and a start command that loads it, `node --env-file=.env server.mjs` as `npm start`
+   ([samples/install-and-run.sh](samples/install-and-run.sh) does all of it).
+   Never print the secret. If the app already has a way to keep its settings, use that one.
 2. **Run it and check it yourself**, before anyone registers it: its page opened directly asks to be opened from
    Pickatale; `GET` on its launch address answers 4xx; `/.well-known/jwks.json` answers a key;
    `/.well-known/lti-configuration.json` names its public address; its pages send `frame-ancestors` with Pickatale's
@@ -55,8 +65,8 @@ launch, and may call only the methods [references/bridge.md](references/bridge.m
 3. **Put it at a public HTTPS address**: Pickatale's checks reach it from Pickatale's servers. Any host that runs Node
    works; a tunnel is enough while you build, but an address that changes breaks the registration. An HTML app skips
    this step: Pickatale hosts its file.
-4. **Register it** with the person (below), put the two IDs in its settings, restart it, and have them run the checks
-   until all five pass.
+4. **Register it** with the person (below), write the two IDs in `.env`, restart it, and have them run the checks until
+   all five pass.
 5. **Fix what fails** with [references/troubleshooting.md](references/troubleshooting.md), and go through [references/security.md](references/security.md)
    before they ask to publish it.
 
@@ -69,12 +79,13 @@ paste back to you.
 1. **Submit it.** "Sign in to https://app.pickatale.com as a teacher. Press **Apps** in the menu, then **My app
    submissions**, then **Submit an app**. If it asks what you are sending, choose **An app on the web**. Paste this
    under *Start from your app's configuration*: (print the configuration JSON itself, the form does not fetch a URL).
-   Press **Fill the form**, then **Save draft**." For an HTML app: "choose **An HTML app**, give it a name, choose the
-   file, press **Save draft**."
+   Press **Fill the form**, check the name under **Developer**, then **Save draft**." For an HTML app: "choose **An
+   HTML app**, give it a name, choose the file, press **Save draft**."
    If they have no **My app submissions**, their school does not have Pickatale's App submissions setting: they ask
    Pickatale to turn it on.
 2. **Copy the IDs** (not for an HTML app). "On the app's page, under **Identifiers**, copy *Test: Client ID* and
-   *Test: Deployment ID* and paste them here." Set both in the app and restart it before the next step.
+   *Test: Deployment ID* and paste them here." Write both in `.env` (on a host, in its settings) and restart the app
+   before the next step. If someone else restarts it, give them the exact command.
 3. **Run the checks.** "Press **Run checks**. Tell me what each line that fails says."
 4. **Send it.** "Press **Submit for review**." Pickatale reviews it; the status becomes *Approved for testing*.
 5. **Try it.** "Press **Open in test**." It opens inside Pickatale with them signed in. The test version carries their

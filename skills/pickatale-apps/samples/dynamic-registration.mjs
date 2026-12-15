@@ -17,7 +17,7 @@ const pickatale = createPickataleApp({
   toolKeyFile: './data/key.json',
   listing: {
     name: env.APP_NAME ?? 'Hello Pickatale',
-    developer: 'Your company',
+    developer: env.APP_DEVELOPER, // the card's "By …": the name its owner gives, or nobody's
     scopes: ['books:read'],
   },
   // Kept once made: a second /register is refused, unless you start with allowReRegistration: true.

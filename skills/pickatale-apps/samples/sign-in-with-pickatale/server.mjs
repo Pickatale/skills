@@ -14,7 +14,8 @@ const pickatale = createPickataleApp({
   sessionSecret: env.SESSION_SECRET, // 32 random characters or more
   frontendOrigin: env.PICKATALE_WEB_ORIGIN, // the only page that may frame your app
   toolKeyFile: env.KEY_FILE ?? './data/key.json', // your key pair, made on the first start
-  listing: { name: 'Hello Pickatale', developer: 'Your company', scopes: [] },
+  // The card's "By …": the name its owner gives, or nobody's. Never one you made up.
+  listing: { name: 'Hello Pickatale', developer: env.APP_DEVELOPER, scopes: [] },
 });
 
 createServer(async (req, res) => {

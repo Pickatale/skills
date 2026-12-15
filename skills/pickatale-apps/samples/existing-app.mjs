@@ -17,7 +17,8 @@ const pickatale = createPickataleApp({
   toolKeyFile: env.KEY_FILE ?? './data/key.json',
   basePath: '/pickatale',
   appPath: '/', // the page of yours a launch lands on
-  listing: { name: 'Reading notes', developer: 'Your company', scopes: [] },
+  // The card's "By …": the name its owner gives, or nobody's. Never one you made up.
+  listing: { name: 'Reading notes', developer: env.APP_DEVELOPER, scopes: [] },
 });
 
 // Your app, as it was: accounts, a session cookie, data per account (a database in real life).
@@ -74,14 +75,19 @@ const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>
 
 createServer(async (req, res) => {
   // Pickatale 5: before your own routes, body parsers and sign-in wall.
-  if (await pickatale.handle(req, res)) return;
+  if (await pickatale.handle(req, res)) {
+    return;
+  }
 
   if (req.url === '/sign-in' && req.method === 'POST') {
     const account = { id: randomUUID(), name: 'Alex' };
     const sid = randomUUID();
     accounts.set(account.id, account);
     sessions.set(sid, account.id);
-    res.writeHead(303, { Location: '/', 'Set-Cookie': `sid=${sid}; Path=/; HttpOnly; SameSite=Lax` });
+    res.writeHead(303, {
+      Location: '/',
+      'Set-Cookie': `sid=${sid}; Path=/; HttpOnly; SameSite=Lax`,
+    });
     res.end();
     return;
   }
