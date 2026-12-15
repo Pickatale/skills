@@ -1,0 +1,29 @@
+{
+  "application_type": "web",
+  "response_types": ["id_token"],
+  "grant_types": ["implicit", "client_credentials"],
+  "token_endpoint_auth_method": "private_key_jwt",
+  "client_name": "Hello Pickatale",
+  "initiate_login_uri": "https://hello.example.com/login",
+  "redirect_uris": ["https://hello.example.com/launch"],
+  "jwks_uri": "https://hello.example.com/.well-known/jwks.json",
+  "logo_uri": "https://hello.example.com/icon.png",
+  "policy_uri": "https://hello.example.com/privacy",
+  "tos_uri": "https://hello.example.com/terms",
+  "contacts": ["help@hello.example.com"],
+  "developer_name": "Your company",
+  "scope": "",
+  "https://purl.imsglobal.org/spec/lti-tool-configuration": {
+    "domain": "hello.example.com",
+    "target_link_uri": "https://hello.example.com/launch",
+    "description": "Says hello to the teacher who opens it, with their class.",
+    "claims": ["iss", "sub", "name"],
+    "messages": [
+      {
+        "type": "LtiResourceLinkRequest",
+        "target_link_uri": "https://hello.example.com/launch"
+      }
+    ]
+  },
+  "https://pickatale.com/apps/scopes": ["books:read", "progress:write"]
+}

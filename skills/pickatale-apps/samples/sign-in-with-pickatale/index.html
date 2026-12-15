@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hello Pickatale</title>
+    <!-- The browser half of the SDK: Pickatale's bridge and your session. -->
+    <script src="/pickatale-apps-sdk.js"></script>
+  </head>
+  <body>
+    <h1 id="hello">Open this app from Pickatale.</h1>
+    <p id="class"></p>
+    <script type="module">
+      if (pickatale.session.signedIn()) {
+        const me = await (await pickatale.session.fetch('/api/me')).json();
+        document.getElementById('hello').textContent = `Hello, ${me.user.name ?? 'there'}!`;
+        document.getElementById('class').textContent = me.class
+          ? `Class: ${me.class.name}`
+          : 'No class chosen';
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "https://teacher-api.pickatale.com": [
+    {
+      "default": true,
+      "client_id": "your Client ID",
+      "auth_login_url": "https://teacher-api.pickatale.com/lti/platform/auth",
+      "auth_token_url": "https://teacher-api.pickatale.com/lti/platform/token",
+      "key_set_url": "https://teacher-api.pickatale.com/lti/platform/jwks.json",
+      "private_key_file": "private.key",
+      "public_key_file": "public.key",
+      "deployment_ids": ["your Deployment ID"]
+    }
+  ]
+}
