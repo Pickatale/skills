@@ -111,7 +111,7 @@ EOF
 npm start
 ```
 
-It starts before it has its IDs: its configuration JSON is there to submit, and its sign-in answers 503 until you add them. Pickatale's checks reach your app from Pickatale's servers, so give it a public HTTPS address (`APP_URL`; a tunnel works while you build). On a host, set the same names in its settings page instead of sending the file, and keep the same `SESSION_SECRET`.
+It starts before it has its IDs: its configuration JSON is there to submit, and its sign-in answers 503 until you add them. Pickatale's checks reach your app from Pickatale's servers, so give it a public HTTPS address (`APP_URL`). A free temporary tunnel can take several minutes to resolve. Restarting it changes the address and breaks the registration. Use a fixed host after your first try. On a host, set the same names in its settings page instead of sending the file, and keep the same `SESSION_SECRET`.
 
 ## 4. Submit it
 

@@ -5,7 +5,7 @@ You need a Pickatale teacher account at a school that has Pickatale's App submis
 You submit from **Apps** → **My app submissions** → **Submit an app**, as one of two kinds:
 
 - **An app on the web**: it runs on your own server and signs teachers in with LTI 1.3. Paste its configuration JSON (the document itself: the form does not fetch a URL, so open yours and copy what it shows) and press **Fill the form**, or fill in its listing and LTI addresses.
-- **An HTML app**: one `.html` file of up to 5 MB, which Pickatale hosts (see [HTML apps](html-apps.md)). It is offered only where Pickatale hosts apps.
+- **An HTML app**: one `.html` file of up to 5 MB, which Pickatale hosts (see [HTML apps](html-apps.md)). If Submit an app does not offer this option, build an app on the web instead.
 
 It stays a draft, seen only by you and its developers, until its checks pass and you submit it for review. A Pickatale reviewer then decides, and you follow every step on your app's page. An app that registers itself with a link ([Dynamic Registration](dynamic-registration.md)) is added by a Pickatale admin instead.
 

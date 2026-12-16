@@ -6,7 +6,7 @@ Your app already runs somewhere, with or without accounts of its own, and should
 | --- | --- |
 | A Node server (Express, Fastify, Koa, plain http) | Add the SDK to that server: the first sample below. |
 | Next.js or another full-stack framework on Node | Give the SDK's routes one catch-all handler with Node's own request and response (in Next.js, a Pages Router API route, `pages/api/pickatale/[...route].js`, with `basePath: '/api/pickatale'`, whose handler does `if (!(await pickatale.handle(req, res))) res.status(404).end()`; it lives next to an App Router). Your other routes call `pickatale.readSession(token)` with the Bearer token. |
-| Only files: a built single-page app, a static site | Put a small Node server in front of them: the second sample below. An app that is one .html file, needs no server and saves nothing can be an HTML app instead. |
+| Only files: a built single-page app, a static site | Put a small Node server in front of them: the second sample below. An app that is one .html file, needs no server and saves nothing can be an HTML app instead if Submit an app offers that option. |
 | A server in another language (Python, PHP, Ruby, Java, .NET) | Use an LTI 1.3 library of that language with the addresses of the [LTI 1.3 reference](lti.md); the five changes are the same. For Pickatale's data from that server, see [Without the SDK](without-sdk.md). |
 | A hosted builder or service where you cannot add server code | It cannot verify a sign-in, so it cannot be registered as it is. Export its files and serve them with the second sample, or host the sign-in on a small server of your own in front of it. |
 

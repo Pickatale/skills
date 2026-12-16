@@ -35,10 +35,13 @@ public address** the app will have, if they have one, and **the name teachers sh
 card: their own, their school's or their company's). **Never make that name up**, nor take it from a domain, a folder or
 an account: until they give one leave it empty, the card then names nobody, and say so.
 
+Build **An app on the web** by default. Pickatale hosts single HTML files only in some environments.
+If **Submit an app** does not offer **An HTML app**, build an app on the web instead.
+
 | What they want | What to build |
 | --- | --- |
 | To open an app they already have inside Pickatale | Adapt it, do not rewrite it: [references/existing-app.md](references/existing-app.md) |
-| A quiz, game or page with nothing to save, in one file | An HTML app, which Pickatale hosts: [references/html-apps.md](references/html-apps.md). It has no server, no storage and no scopes: it knows who opened it and can show a toast |
+| A quiz, game or page with nothing to save, in one file | An app on the web, or **An HTML app** only if offered: [references/html-apps.md](references/html-apps.md). The HTML option has no server, no storage and no scopes: it knows who opened it and can show a toast |
 | Each pupil's result saved, or the class's | An app on the web with the scope `progress:write`: the page calls `progress.report`. In a pupil's launch it files that pupil's own result; a teacher reads them in Pickatale, on the app's card and on the class's page. An HTML app cannot do this |
 | Classes, pupils, books or assignments of the teacher | An app on the web with the scope of each ([references/scopes.md](references/scopes.md)), through the bridge: [references/bridge.md](references/bridge.md) |
 | The same data from the app's server, with no page open | A service token and the REST API, NRPS or AGS: [references/without-sdk.md](references/without-sdk.md) |
@@ -63,8 +66,9 @@ launch, and may call only the methods [references/bridge.md](references/bridge.m
    `/.well-known/lti-configuration.json` names its public address; its pages send `frame-ancestors` with Pickatale's
    web origin and no `X-Frame-Options`. Until it has its IDs, its sign-in answers 503 (`not_configured`): expected.
 3. **Put it at a public HTTPS address**: Pickatale's checks reach it from Pickatale's servers. Any host that runs Node
-   works; a tunnel is enough while you build, but an address that changes breaks the registration. An HTML app skips
-   this step: Pickatale hosts its file.
+   works. For a first try, a free temporary tunnel can take several minutes to resolve (one Cloudflare Quick Tunnel
+   took about 20 minutes). Wait until the public address works before running checks. Restarting the tunnel changes
+   its address and breaks the registration. Use a fixed host beyond the first try. A hosted HTML app skips this step.
 4. **Register it** with the person (below), write the two IDs in `.env`, restart it, and have them run the checks until
    all five pass.
 5. **Fix what fails** with [references/troubleshooting.md](references/troubleshooting.md), and go through [references/security.md](references/security.md)
@@ -79,7 +83,7 @@ paste back to you.
 1. **Submit it.** "Sign in to https://app.pickatale.com as a teacher. Press **Apps** in the menu, then **My app
    submissions**, then **Submit an app**. If it asks what you are sending, choose **An app on the web**. Paste this
    under *Start from your app's configuration*: (print the configuration JSON itself, the form does not fetch a URL).
-   Press **Fill the form**, check the name under **Developer**, then **Save draft**." For an HTML app: "choose **An
+   Press **Fill the form**, check the name under **Developer**, then **Save draft**." Only if offered: "choose **An
    HTML app**, give it a name, choose the file, press **Save draft**."
    If they have no **My app submissions**, their school does not have Pickatale's App submissions setting: they ask
    Pickatale to turn it on.
@@ -93,8 +97,9 @@ paste back to you.
 6. **Publish it.** "Press **Request publishing**, choose who gets it, press **Request**." Once it is live, they copy the
    *Production* pair from **Identifiers**: give the app both pairs and restart it (`registrations`,
    [references/environments.md](references/environments.md)).
-7. **For pupils.** Once it is live, "in **Apps**, on the app's card, press **Pupils** and switch your class on": its
-   pupils then find it in their own **Apps**. The results your app saves show on that card and on the class's page.
+7. **For pupils.** Once it is live, tell the teacher: "In **Apps**, press **Assign to class** on the app's card
+   and tick your class." Use this same wording in any instructions your app shows teachers. Pupils then find it
+   in their own **Apps**. The results your app saves show on that card and on the class's page.
 
 ## Files
 

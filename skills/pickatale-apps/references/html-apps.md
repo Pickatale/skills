@@ -1,5 +1,7 @@
 # HTML apps (made with Claude)
 
+If **Submit an app** does not offer **An HTML app**, build [an app on the web](quickstart.md) instead.
+
 A single `.html` file, such as a quiz or a game you made with Claude, can be an app with no server of your own. Pickatale hosts it on an origin of its own and serves it only after a signed launch, so it opens only from Apps.
 
 sound-quiz.html:
